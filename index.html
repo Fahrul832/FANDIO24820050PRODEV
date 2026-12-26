@@ -980,7 +980,7 @@
         z-index: 2;
         margin-top: 56px;
         border-top: 1px solid var(--line);
-        padding: 18px 0 26px;
+        padding: 18px 0 40px;
         display: flex;
         gap: 8px;
         align-items: flex-end;
@@ -1028,44 +1028,6 @@
       }
       .hr-skip:hover {
         color: var(--or);
-      }
-      .marq {
-        background: var(--or);
-        color: #fff;
-        transform: rotate(-1.2deg) scale(1.02);
-        margin: 34px 0 8px;
-        overflow: hidden;
-        padding: 13px 0;
-        box-shadow: 0 14px 30px rgba(232, 73, 15, 0.25);
-      }
-      .marq-in {
-        display: flex;
-        gap: 34px;
-        width: max-content;
-        animation: marq 26s linear infinite;
-        font-family: var(--f-d);
-        font-weight: 700;
-        font-size: 14px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-      .marq:hover .marq-in {
-        animation-play-state: paused;
-      }
-      .marq-in span {
-        display: flex;
-        align-items: center;
-        gap: 34px;
-      }
-      .marq-in i {
-        font-style: normal;
-        color: #ffd9c4;
-      }
-      @keyframes marq {
-        to {
-          transform: translateX(-50%);
-        }
       }
       #alur {
         position: relative;
@@ -4593,21 +4555,6 @@
       </div>
     </section>
 
-    <div class="marq" aria-hidden="true">
-      <div class="marq-in">
-        <span
-          >Landing Page <i>✦</i> E-Commerce <i>✦</i> Web Undangan
-          <i>✦</i> Company Profile <i>✦</i> Deploy Vercel <i>✦</i> Konsultasi
-          Gratis <i>✦</i></span
-        >
-        <span
-          >Landing Page <i>✦</i> E-Commerce <i>✦</i> Web Undangan
-          <i>✦</i> Company Profile <i>✦</i> Deploy Vercel <i>✦</i> Konsultasi
-          Gratis <i>✦</i></span
-        >
-      </div>
-    </div>
-
     <section id="alur" aria-label="Alur kerja pembuatan website">
       <div class="j-track" id="jTrack">
         <div class="j-stage">
@@ -7106,17 +7053,16 @@
           container.insertBefore(f, container.querySelector(".pf-view"));
         }
         function fitShots() {
-          if (!reduceMotion)
-            $$(".pf-thumb").forEach((t) => {
-              const f = t.querySelector(".pf-shot");
-              if (!f) return;
-              const w = t.clientWidth,
-                h = t.clientHeight - 26;
-              if (w <= 0 || h <= 0) return;
-              const s = w / 1440;
-              f.style.transform = "scale(" + s + ")";
-              f.style.height = Math.ceil(h / s) + "px";
-            });
+          $$(".pf-thumb").forEach((t) => {
+            const f = t.querySelector(".pf-shot");
+            if (!f) return;
+            const w = t.clientWidth,
+              h = t.clientHeight - 26;
+            if (w <= 0 || h <= 0) return;
+            const s = w / 1440;
+            f.style.transform = "scale(" + s + ")";
+            f.style.height = Math.ceil(h / s) + "px";
+          });
         }
         function initShots() {
           pfCards.forEach((c) =>
